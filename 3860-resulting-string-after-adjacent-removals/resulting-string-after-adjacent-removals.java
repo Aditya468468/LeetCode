@@ -1,29 +1,40 @@
 class Solution {
     public String resultingString(String s) 
     {
-        StringBuilder str=new StringBuilder(s);
-        int i=0;
-
-        String ans="";
-        while(str.length()>=2 && i<str.length()-1)
+        Stack<Character> st=new Stack<>();
+        if(s.length()<2) return s;
+        
+        for(int i=0;i<s.length();i++)
         {
-            int diff=Math.abs(str.charAt(i)-str.charAt(i+1));
-            if(diff==1 || diff==25)
+            if(st.isEmpty())
             {
-                str.deleteCharAt(i);
-                str.deleteCharAt(i);
-                if(i>0) //Step back one step
-                {
-                    i--;
-                }
+                st.push(s.charAt(i));
             }
             else
             {
-                i++;
+                char ch=st.peek();
+                if(Math.abs(ch-s.charAt(i))==1 || Math.abs(ch-s.charAt(i))==25)
+                {
+                    st.pop();
+                }
+                else
+                {
+                    st.push(s.charAt(i));
+                }
             }
         }
 
-        return str.toString();
+        StringBuilder ans=new StringBuilder();
+
+        while(!st.isEmpty())
+        {
+            ans.append(st.pop());
+        }
+
+        return ans.reverse().toString();
+
+        
+
         
     }
 }
