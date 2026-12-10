@@ -15,6 +15,7 @@ class Solution {
             {
                 int xIdx=map.get(x);
                 nums[xIdx]=operations[i][1];
+                map.remove(x); 
                 map.put(operations[i][1],xIdx); //Later it can also be replaced 
             }
         }
