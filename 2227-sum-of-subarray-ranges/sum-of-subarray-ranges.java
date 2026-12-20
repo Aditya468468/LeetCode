@@ -1,13 +1,12 @@
 class Solution 
 {
-    public long sumOfMax(int[]nums)
+    public long sumOfMaximums(int[] nums)
     {
         int n=nums.length;
-        int[]ngE=new int[n];
-        int []pgeE=new int[n];
         Stack<Integer> st=new Stack<>();
+        int []ngE=new int[n];
+        int []pgEE=new int[n];
 
-        //Next Greater Element
         for(int i=0;i<n;i++)
         {
             while(!st.isEmpty() && nums[st.peek()]<nums[i])
@@ -16,43 +15,45 @@ class Solution
             }
             st.push(i);
         }
+
         while(!st.isEmpty())
         {
             ngE[st.pop()]=n;
         }
 
-        //Previous Greater Or Equal Element
         for(int i=n-1;i>=0;i--)
         {
             while(!st.isEmpty() && nums[st.peek()]<=nums[i])
             {
-                pgeE[st.pop()]=i;
+                pgEE[st.pop()]=i;
             }
             st.push(i);
         }
+
         while(!st.isEmpty())
         {
-            pgeE[st.pop()]=-1;
+            pgEE[st.pop()]=-1;
         }
+
         long sum=0;
         for(int i=0;i<n;i++)
         {
-            int left=(i-pgeE[i]);
-            int right=(ngE[i]-i);
-            sum+=(long)nums[i]*left*right;
+            int left=i-pgEE[i];
+            int right=ngE[i]-i;
+            sum+=(1L*nums[i]*right*left);
         }
 
         return sum;
 
     }
-     public long sumOfMin(int[]nums)
+
+    public long sumOfMinimums(int[] nums)
     {
         int n=nums.length;
-        int[]nsE=new int[n];
-        int []pseE=new int[n];
         Stack<Integer> st=new Stack<>();
+        int []nsE=new int[n];
+        int []psEE=new int[n];
 
-        //Next Smaller Element
         for(int i=0;i<n;i++)
         {
             while(!st.isEmpty() && nums[st.peek()]>nums[i])
@@ -61,39 +62,41 @@ class Solution
             }
             st.push(i);
         }
+
         while(!st.isEmpty())
         {
             nsE[st.pop()]=n;
         }
 
-        //Previous smaller Or Equal Element
         for(int i=n-1;i>=0;i--)
         {
             while(!st.isEmpty() && nums[st.peek()]>=nums[i])
             {
-                pseE[st.pop()]=i;
+                psEE[st.pop()]=i;
             }
             st.push(i);
         }
+
         while(!st.isEmpty())
         {
-            pseE[st.pop()]=-1;
+            psEE[st.pop()]=-1;
         }
 
         long sum=0;
         for(int i=0;i<n;i++)
         {
-            int left=(i-pseE[i]);
-            int right=(nsE[i]-i);
-            sum+=(long)nums[i]*left*right;
+            int left=i-psEE[i];
+            int right=nsE[i]-i;
+            sum+=(1L*nums[i]*right*left);
         }
 
         return sum;
 
     }
-
-    public long subArrayRanges(int[] nums)
+    public long subArrayRanges(int[] nums) 
     {
-        return sumOfMax(nums)-sumOfMin(nums);
+
+        return sumOfMaximums(nums)-sumOfMinimums(nums);
+        
     }
 }
