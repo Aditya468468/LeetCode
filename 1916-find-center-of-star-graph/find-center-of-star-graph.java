@@ -1,39 +1,22 @@
 class Solution {
     public int findCenter(int[][] edges) 
     {
-        //The center will be the node--> which is connected to all the other nodes.
-        
-        int totalNodes=edges.length+1;
-        Map<Integer,List<Integer>> adj=new HashMap<>();
+        int u=edges[0][0];
+        int v=edges[0][1];
 
-        for(int[]e:edges)
+        if(edges[1][0]==u || edges[1][0]==v)
         {
-            int u=e[0];
-            int v=e[1];
-
-            if(!adj.containsKey(u))
-            {
-                adj.put(u,new ArrayList<>());
-            }
-
-            if(!adj.containsKey(v))
-            {
-                adj.put(v,new ArrayList<>());
-            }
-            //adding bi-directional
-            adj.get(u).add(v);
-            adj.get(v).add(u);
+            return edges[1][0];
         }
 
-        for (Map.Entry<Integer,List<Integer>> entry:adj.entrySet()) 
+        if(edges[1][1]==u || edges[1][1]==v)
         {
-            if (entry.getValue().size()==totalNodes-1) 
-            {
-                return entry.getKey();
-            }
+            return edges[1][1];
         }
 
         return -1;
+
+        
 
         
     }
