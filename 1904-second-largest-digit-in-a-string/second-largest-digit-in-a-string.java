@@ -2,7 +2,8 @@ class Solution
 {
     public int secondHighest(String s) 
     {
-        List<Integer> nums=new ArrayList<>();
+
+        Set<Integer> nums=new HashSet<>();
 
         for(int i=0;i<s.length();i++)
         {
@@ -17,34 +18,11 @@ class Solution
         }
 
 
-        // StringBuilder st=new StringBuilder();
-
-        // for(int i=0;i<s.length();i++)
-        // {
-        //     char ch=s.charAt(i);
-
-        //     if(Character.isDigit(ch))
-        //     {
-        //         st.append(ch);
-        //     }
-        //     else
-        //     {
-        //         if(!st.isEmpty())
-        //         {
-        //             nums.add(st.toString());
-        //             st.setLength(0);
-        //         }
-        //     }
-        // }
-
-        System.out.print(nums);
-
         int max=-1;
         int smax=-1;
 
-        for(int i=0;i<nums.size();i++)
+        for(int num:nums)
         {
-            int num=nums.get(i);
             if(num>max)
             {
                 smax=max;
