@@ -3,7 +3,8 @@ class Solution
     public int secondHighest(String s) 
     {
 
-        Set<Integer> nums=new HashSet<>();
+        int max=-1;
+        int smax=-1;
 
         for(int i=0;i<s.length();i++)
         {
@@ -11,27 +12,20 @@ class Solution
 
             if(Character.isDigit(ch))
             {
-                int x=ch-'0';
-                nums.add(x);
+                int num=ch-'0';
+
+                if(num>max)
+                {
+                    smax=max;
+                    max=num;
+                }
+                else if(num>smax && num!=max)
+                {
+                    smax=num;
+                }
+             
             }
             
-        }
-
-
-        int max=-1;
-        int smax=-1;
-
-        for(int num:nums)
-        {
-            if(num>max)
-            {
-                smax=max;
-                max=num;
-            }
-            else if(num>smax && num!=max)
-            {
-                smax=num;
-            }
         }
 
         return smax;
